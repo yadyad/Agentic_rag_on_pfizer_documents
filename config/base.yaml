@@ -1,0 +1,45 @@
+# configs/exp_hybrid_rerank.yaml
+sampling:
+  source: "Data/Pfizer"
+  output: "Data/Pfizer_sample_20"
+  sample_size: 20 # the number of document selected
+  seed: 42 # change for selecting different documents
+
+
+ingestion:
+  splitter: "hybrid"
+  chunk_size: 512
+  chunk_overlap: 64
+  max_tokens: 518 # token used during chunking
+  use_contextualized_text: True # when chunking cut where result in meaningfull pieces
+  merge_peers: True # merge shorter chunks
+
+
+embedding:
+  model_name: "sentence-transformers/all-MiniLM-L6-v2" # embedding model name in huggingface
+  model: "all-MiniLM-L6-v2" #model used for embedding
+  dimensions: 1024
+  batch_size: 32 #batch used for embedding
+  max_sequence_length: 512 #the max token processed by the model
+  upsert_batch_size: 64 #no of batches in upsert
+  recreate_collection: False #set true when overwriting collection
+
+retrieval:
+  strategy: "hybrid"        # vector, bm25, or hybrid
+  alpha: 0.5                # weight between vector and BM25
+  top_k: 20
+  reranker: "BAAI/bge-reranker-base"
+  rerank_top_n: 5
+
+  query_transformation:
+    #strategy used for query transformation
+    #strategy: "rewrite"
+    #strategy: "multi_query"
+    strategy: "hyde"
+
+
+generation:
+  model: "gpt-4o"
+  temperature: 0.0          # keep low for grounded RAG
+  max_tokens: 1024
+  prompt_file: "prompts/v2_strict_citations.txt"

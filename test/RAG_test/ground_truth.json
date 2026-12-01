@@ -1,0 +1,242 @@
+[
+  {
+    "document": "023-FDA-Appendix-in-Support-1.pdf",
+    "query_type": "Direct Lookup",
+    "question": "What is Suzann Burk's role at the FDA, and what is the maximum monthly page-processing rate ALFOI states it can commit to for the Plaintiff's FOIA request without diverting resources?",
+    "ground_truth_answer": "Suzann Burk is the Director of the Division of Disclosure and Oversight Management (DDOM) in the FDA's Center for Biologics Evaluation and Research (CBER). She states ALFOI cannot commit to processing the Plaintiff's request faster than 500 pages per month without diverting significant resources from other FOIA litigation and pending requests.",
+    "source_pages": [2, 4, 11],
+    "key_facts": [
+      "Director of the Division of Disclosure and Oversight Management (DDOM) at CBER/FDA",
+      "Maximum commitment of 500 pages per month",
+      "Faster processing would divert resources from other FOIA litigation and pending requests"
+    ]
+  },
+  {
+    "document": "023-FDA-Appendix-in-Support-1.pdf",
+    "query_type": "Numerical / Table Extraction",
+    "question": "If all ALFOI staff worked exclusively on the Plaintiff's request until the proposed March 3, 2022 deadline, how many pages does the agency estimate it could hypothetically produce, and what parameters are used in that calculation?",
+    "ground_truth_answer": "ALFOI estimates it could hypothetically produce approximately 25,410 pages. The calculation assumes 10 staff members working 11 weeks at 30.8 substantive review hours per week (60 minutes/hour) at an average review rate of 8 minutes per page: (10 × 11 × 30.8 × 60) / 8 = 25,410.",
+    "source_pages": [17],
+    "key_facts": [
+      "25,410 pages",
+      "10 staff members over 11 weeks",
+      "30.8 substantive review hours per week",
+      "8 minutes per page average review rate"
+    ]
+  },
+  {
+    "document": "023-FDA-Appendix-in-Support-1.pdf",
+    "query_type": "Multi-Hop Synthesis",
+    "question": "Why does Suzann Burk argue that comparing the 108-day scientific review of the original Comirnaty BLA to the FOIA disclosure review is inappropriate?",
+    "ground_truth_answer": "She gives two reasons: (1) The reviews differ in nature—substantive review evaluates data collectively for safety, potency, and purity, whereas FOIA disclosure review requires an individualized, line-by-line review for trade secrets, confidential commercial information, and personal privacy redactions plus quality control; and (2) Resource and timeline differences—more than 100 CBER personnel worked on the substantive review with rolling data submissions prior to formal BLA filing, whereas ALFOI has only 10 staff members handling over 400 pending FOIA requests.",
+    "source_pages": [18, 19],
+    "key_facts": [
+      "Substantive review evaluates collective data for safety, potency, and purity vs. line-by-line redaction review for FOIA exemptions",
+      "Over 100 CBER personnel worked on the BLA review vs. 10 ALFOI staff members",
+      "Pfizer-BioNTech submitted data on a rolling basis before the formal BLA submission",
+      "ALFOI is responsible for over 400 pending FOIA requests"
+    ]
+  },
+  {
+    "document": "023-FDA-Appendix-in-Support-1.pdf",
+    "query_type": "Nuance / Exception Reasoning",
+    "question": "How does ALFOI propose to measure page counts for unpaginated spreadsheet data files, and what fallback format will FDA try if producing native SAS files is not feasible?",
+    "ground_truth_answer": "ALFOI proposes treating 20 lines of spreadsheet data as the equivalent of 1 page (e.g., 2,000 lines = 100 pages). If producing native SAS files (using deletions in lieu of redactions) is not feasible, FDA will first attempt to convert and produce the files in Excel format before resorting to PDF.",
+    "source_pages": [12, 16],
+    "key_facts": [
+      "20 lines of spreadsheet data equals 1 page",
+      "Deletions used in lieu of redactions for native SAS files",
+      "Excel format is the first fallback before PDF"
+    ]
+  },
+  {
+    "document": "023-FDA-Appendix-in-Support-1.pdf",
+    "query_type": "Adversarial / Unanswerable",
+    "question": "What was the exact dollar cost of the contract DDOM established for accessibility remediation of frequently requested records posted online?",
+    "ground_truth_answer": "Not stated in the document. The declaration mentions that DDOM established a contract for accessibility remediation of proactively posted materials, but it does not disclose the contract's dollar value.",
+    "source_pages": [8],
+    "key_facts": [
+      "Contract cost is not disclosed in the document",
+      "DDOM established a contract for accessibility remediation of proactively posted online records"
+    ]
+  },
+  {
+    "document": "125742_S1_M2_24_nonclinical-overview.pdf",
+    "query_type": "Direct Lookup",
+    "question": "Which four lipids make up the BNT162b2 lipid nanoparticle (LNP) formulation, and what is the intended commercial dosing regimen?",
+    "ground_truth_answer": "The four lipids are ALC-0315, ALC-0159, DSPC, and cholesterol. The intended commercial regimen is 30 µg administered intramuscularly (IM) as two doses given 21 days apart.",
+    "source_pages": [6],
+    "key_facts": [
+      "Lipids: ALC-0315, ALC-0159, DSPC, cholesterol",
+      "30 µg intramuscular (IM) dose",
+      "Two doses given 21 days apart"
+    ]
+  },
+  {
+    "document": "125742_S1_M2_24_nonclinical-overview.pdf",
+    "query_type": "Numerical / Table Extraction",
+    "question": "In the single-dose IV rat pharmacokinetic study of LNPs containing surrogate luciferase RNA, what were the half-life (t1/2) and estimated percentage of dose distributed to the liver for ALC-0315 compared to ALC-0159?",
+    "ground_truth_answer": "For ALC-0315 (dosed at 15.3 mg/kg), the half-life was 139 hours and an estimated 60% of the dose distributed to the liver. For ALC-0159 (dosed at 1.96 mg/kg), the half-life was 72.7 hours and an estimated 20% distributed to the liver.",
+    "source_pages": [16],
+    "key_facts": [
+      "ALC-0315: t1/2 = 139 hours, 60% distributed to liver",
+      "ALC-0159: t1/2 = 72.7 hours, 20% distributed to liver"
+    ]
+  },
+  {
+    "document": "125742_S1_M2_24_nonclinical-overview.pdf",
+    "query_type": "Multi-Hop Synthesis",
+    "question": "How do BNT162b2 variants V8 and V9 differ structurally, and which GLP repeat-dose rat toxicity study evaluated each variant?",
+    "ground_truth_answer": "V8 and V9 encode the exact same full-length SARS-CoV-2 P2 S amino acid sequence and differ only in their codon optimization sequences (V9 has a higher cytosine ribonucleotide content for improved protein expression and is the sole clinical candidate). In Wistar Han rats, Study 38166 evaluated V8 at 100 µg, while Study 20GR142 evaluated V9 at 30 µg.",
+    "source_pages": [6, 9, 11, 22],
+    "key_facts": [
+      "Identical amino acid sequence (P2 S antigen), differing only in codon optimization",
+      "V9 has higher cytosine ribonucleotide content and is the clinical candidate",
+      "Study 38166 tested V8 at 100 µg",
+      "Study 20GR142 tested V9 at 30 µg"
+    ]
+  },
+  {
+    "document": "125742_S1_M2_24_nonclinical-overview.pdf",
+    "query_type": "Nuance / Exception Reasoning",
+    "question": "Why did the sponsor not conduct genotoxicity or carcinogenicity studies for BNT162b2?",
+    "ground_truth_answer": "Because the vaccine construct is composed of lipids and RNA, which are not expected to have genotoxic, carcinogenic, or tumorigenic potential, and WHO guidelines (WHO, 2005) generally do not consider such studies necessary for infectious disease vaccines.",
+    "source_pages": [29],
+    "key_facts": [
+      "Components are lipids and RNA with no expected genotoxic or carcinogenic potential",
+      "Not considered necessary under WHO (2005) vaccine guidelines"
+    ]
+  },
+  {
+    "document": "125742_S1_M2_24_nonclinical-overview.pdf",
+    "query_type": "Adversarial / Unanswerable",
+    "question": "What were the findings of the stand-alone immunotoxicity study and the nonclinical pharmacodynamic drug interaction study for BNT162b2?",
+    "ground_truth_answer": "Neither stand-alone immunotoxicity studies nor nonclinical pharmacodynamic drug interaction studies were conducted with BNT162b2. However, immunotoxicological endpoints were collected as part of the repeat-dose toxicity studies with no adverse effects observed.",
+    "source_pages": [14, 30],
+    "key_facts": [
+      "No stand-alone immunotoxicity study was conducted",
+      "No nonclinical pharmacodynamic drug interaction study was conducted",
+      "Immunotoxicological endpoints were evaluated within repeat-dose toxicity studies with no adverse effects"
+    ]
+  },
+  {
+    "document": "125742_S1_M5_CRF_c4591001-1008-10081603.pdf",
+    "query_type": "Direct Lookup",
+    "question": "What were Subject 10081603's baseline weight, height, BMI, and temperature recorded on October 14, 2020?",
+    "ground_truth_answer": "Weight: 202.6 lb, Height: 68.5 in, BMI: 30.4, and Temperature: 97.5°F (measured at the forehead).",
+    "source_pages": [10],
+    "key_facts": [
+      "Weight: 202.6 lb",
+      "Height: 68.5 in",
+      "BMI: 30.4",
+      "Forehead temperature: 97.5°F"
+    ]
+  },
+  {
+    "document": "125742_S1_M5_CRF_c4591001-1008-10081603.pdf",
+    "query_type": "Numerical / Table Extraction",
+    "question": "Which five ongoing medical conditions are documented in Subject 10081603's General Medical History, along with their start years?",
+    "ground_truth_answer": "The five ongoing conditions are: (1) Sebaceous cyst of scalp (Sep 2020), (2) Diabetes type II (2000), (3) Coronary artery disease (2015), (4) Hypertension (1980), and (5) High cholesterol (2014).",
+    "source_pages": [7, 8],
+    "key_facts": [
+      "Sebaceous cyst of scalp (Sep 2020)",
+      "Diabetes type II (2000) and Coronary artery disease (2015)",
+      "Hypertension (1980) and High cholesterol (2014)"
+    ]
+  },
+  {
+    "document": "125742_S1_M5_CRF_c4591001-1008-10081603.pdf",
+    "query_type": "Multi-Hop Synthesis",
+    "question": "When was Subject 10081603 unblinded, what did unblinding reveal about their first two vaccinations, and what vaccine and dose did they subsequently receive at Visits V101_VAX3 and V102_VAX4?",
+    "ground_truth_answer": "Subject 10081603 was unblinded on January 15, 2021, confirming they had received only placebo at Vaccinations 1 and 2. They subsequently received 30.0 µg of BNT162b2 intramuscularly in the left deltoid on January 21, 2021 (V101_VAX3) and February 11, 2021 (V102_VAX4).",
+    "source_pages": [60, 62, 71, 74],
+    "key_facts": [
+      "Unblinded on January 15, 2021",
+      "Confirmed to have received only placebo at Vaccinations 1/2",
+      "Received 30.0 µg BNT162b2 IM in left deltoid on Jan 21, 2021 and Feb 11, 2021"
+    ]
+  },
+  {
+    "document": "125742_S1_M5_CRF_c4591001-1008-10081603.pdf",
+    "query_type": "Nuance / Exception Reasoning",
+    "question": "Is Adverse Event #2 ('SEPSIS') still an active record for Subject 10081603, and what explanation is given in the audit trail for its status?",
+    "ground_truth_answer": "No. AE #2 ('SEPSIS') was deleted on December 28, 2020, by Ann Patek. The audit trail notes that the SAE report showed a negative sepsis workup, so sepsis was removed per updated information.",
+    "source_pages": [32, 35, 123, 137],
+    "key_facts": [
+      "AE #2 (SEPSIS) was deleted on December 28, 2020",
+      "SAE report indicated a negative sepsis workup",
+      "Removed per updated information"
+    ]
+  },
+  {
+    "document": "125742_S1_M5_CRF_c4591001-1008-10081603.pdf",
+    "query_type": "Adversarial / Unanswerable",
+    "question": "What was the outcome of Subject 10081603's COVID-19 test during their October 26, 2020 hospitalization for a scalp abscess?",
+    "ground_truth_answer": "No COVID-19 test was performed during that hospitalization. The audit trail responses confirm that no COVID-19 testing was performed during the hospital stay per the discharge summary.",
+    "source_pages": [128, 130, 131],
+    "key_facts": [
+      "No COVID-19 test was performed during the hospitalization",
+      "Confirmed via audit trail responses citing the hospital discharge summary"
+    ]
+  },
+  {
+    "document": "125742_S1_M5_CRF_c4591001-1001-10011093.pdf",
+    "query_type": "Direct Lookup",
+    "question": "At which site was Subject 10011093 enrolled, on what date did they provide written informed consent, and what was their randomization number?",
+    "ground_truth_answer": "Subject 10011093 was enrolled at Site 1001 (NYU Langone Health), provided written informed consent on July 29, 2020, and was assigned randomization number 220088.",
+    "source_pages": [2, 13],
+    "key_facts": [
+      "Site 1001: NYU Langone Health",
+      "Written informed consent obtained July 29, 2020",
+      "Randomization number: 220088"
+    ]
+  },
+  {
+    "document": "125742_S1_M5_CRF_c4591001-1001-10011093.pdf",
+    "query_type": "Numerical / Table Extraction",
+    "question": "At the unscheduled Potential COVID-19 Illness visit on January 13, 2021, which symptoms were reported as present, and what was the result of the nasopharyngeal SARS-CoV-2 test?",
+    "ground_truth_answer": "The symptoms marked present ('YES') were: New or increased shortness of breath, Chills, and New or increased muscle pain (first symptom onset January 11, 2021). The nasopharyngeal SARS-CoV-2 diagnostic test collected on January 13, 2021, was NEGATIVE.",
+    "source_pages": [35, 38],
+    "key_facts": [
+      "Present symptoms: shortness of breath, chills, muscle pain",
+      "First symptom onset: January 11, 2021",
+      "Nasopharyngeal SARS-CoV-2 test result: NEGATIVE"
+    ]
+  },
+  {
+    "document": "125742_S1_M5_CRF_c4591001-1001-10011093.pdf",
+    "query_type": "Multi-Hop Synthesis",
+    "question": "Why is the serum immunogenicity sample marked as not collected ('NO') for Visit 4 (V4_MONTH6_L) on February 10, 2021, despite the subject visiting the site that day?",
+    "ground_truth_answer": "Visit 4 and the unscheduled COVID-19 Illness Convalescent visit (POT_COVID_CONVA 1) occurred on the same day (February 10, 2021). Per protocol/CCG, when both visits occur on the same day, the serum sample collection and barcodes (BP27G7, BNW7SK, BNW7SL) are documented under the Convalescent visit rather than Visit 4.",
+    "source_pages": [28, 29, 70, 317, 388],
+    "key_facts": [
+      "Visit 4 and Convalescent visit both occurred on February 10, 2021",
+      "Per protocol, sample data is recorded under the Convalescent visit",
+      "Serum barcodes BP27G7, BNW7SK, BNW7SL were logged on the Convalescent visit form"
+    ]
+  },
+  {
+    "document": "125742_S1_M5_CRF_c4591001-1001-10011093.pdf",
+    "query_type": "Nuance / Exception Reasoning",
+    "question": "For Subject 10011093's serious adverse event (AE #1, 'Chest Pain'), what term was originally entered before it was corrected, and what was the stated cause of the event?",
+    "ground_truth_answer": "The event was originally entered as a procedure term ('catheterization procedure') before being updated on February 10, 2021, to match the clinical SAE term 'Chest Pain.' It was assessed as 'NOT RELATED' to study treatment and attributed to 'cardiac ischemia.'",
+    "source_pages": [80, 400, 402],
+    "key_facts": [
+      "Originally entered as 'catheterization procedure'",
+      "Updated to 'Chest Pain' on February 10, 2021",
+      "Assessed as NOT RELATED to study treatment, due to 'cardiac ischemia'"
+    ]
+  },
+  {
+    "document": "125742_S1_M5_CRF_c4591001-1001-10011093.pdf",
+    "query_type": "Adversarial / Unanswerable",
+    "question": "What date did Subject 10011093 receive their open-label Vaccination 3 dose after being unblinded on January 21, 2021?",
+    "ground_truth_answer": "Subject 10011093 did not receive Vaccination 3. Following unblinding on January 21, 2021, the Further Vaccination Confirmation form states the participant was 'NOT confirmed to have received only placebo at Vaccination 1/2,' and no Vaccination 3 visit occurred.",
+    "source_pages": [101, 102],
+    "key_facts": [
+      "Subject did not receive Vaccination 3",
+      "Unblinded on January 21, 2021",
+      "Confirmed NOT to have received only placebo at Vaccinations 1/2"
+    ]
+  }
+]

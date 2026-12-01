@@ -1,0 +1,1536 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.10.0",
+  "name": "125742_S1_M1_userfee",
+  "origin": {
+    "mimetype": "application/pdf",
+    "binary_hash": 4889549404106982363,
+    "filename": "125742_S1_M1_userfee.pdf"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/groups/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/tables/0"
+      },
+      {
+        "$ref": "#/groups/1"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/texts/8"
+      },
+      {
+        "$ref": "#/texts/9"
+      },
+      {
+        "$ref": "#/groups/2"
+      },
+      {
+        "$ref": "#/texts/11"
+      },
+      {
+        "$ref": "#/groups/3"
+      },
+      {
+        "$ref": "#/texts/13"
+      },
+      {
+        "$ref": "#/groups/4"
+      },
+      {
+        "$ref": "#/groups/5"
+      },
+      {
+        "$ref": "#/texts/16"
+      },
+      {
+        "$ref": "#/groups/6"
+      },
+      {
+        "$ref": "#/texts/19"
+      },
+      {
+        "$ref": "#/texts/20"
+      },
+      {
+        "$ref": "#/texts/21"
+      },
+      {
+        "$ref": "#/texts/22"
+      },
+      {
+        "$ref": "#/texts/23"
+      },
+      {
+        "$ref": "#/texts/24"
+      },
+      {
+        "$ref": "#/texts/25"
+      },
+      {
+        "$ref": "#/groups/7"
+      },
+      {
+        "$ref": "#/texts/33"
+      },
+      {
+        "$ref": "#/texts/34"
+      },
+      {
+        "$ref": "#/texts/35"
+      },
+      {
+        "$ref": "#/groups/8"
+      },
+      {
+        "$ref": "#/texts/36"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [
+    {
+      "self_ref": "#/groups/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/0"
+        }
+      ],
+      "content_layer": "body",
+      "name": "group",
+      "label": "key_value_area"
+    },
+    {
+      "self_ref": "#/groups/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/5"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/10"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/12"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/14"
+        },
+        {
+          "$ref": "#/texts/15"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "name": "group",
+      "label": "key_value_area"
+    },
+    {
+      "self_ref": "#/groups/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/17"
+        },
+        {
+          "$ref": "#/texts/18"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/26"
+        },
+        {
+          "$ref": "#/texts/27"
+        },
+        {
+          "$ref": "#/texts/28"
+        },
+        {
+          "$ref": "#/texts/29"
+        },
+        {
+          "$ref": "#/texts/30"
+        },
+        {
+          "$ref": "#/texts/31"
+        },
+        {
+          "$ref": "#/texts/32"
+        }
+      ],
+      "content_layer": "body",
+      "name": "group",
+      "label": "form_area"
+    },
+    {
+      "self_ref": "#/groups/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "name": "group",
+      "label": "key_value_area"
+    }
+  ],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/groups/0"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 28.2890625,
+            "t": 754.8749974568685,
+            "r": 502.828125,
+            "b": 726.1330617268881,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            110
+          ]
+        }
+      ],
+      "orig": "Form Approved: OMB No. 0910 - 0297 Expiration Date: March 31, 2022. See instructions for OMB Statement, below.",
+      "text": "Form Approved: OMB No. 0910 - 0297 Expiration Date: March 31, 2022. See instructions for OMB Statement, below."
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 34.265625,
+            "t": 722.5403188069662,
+            "r": 256.9921875,
+            "b": 681.0241902669271,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            68
+          ]
+        }
+      ],
+      "orig": "DEPARTMENT OF HEALTH AND HUMAN SERVICES FOOD AND DRUG ADMINISTRATION",
+      "text": "DEPARTMENT OF HEALTH AND HUMAN SERVICES FOOD AND DRUG ADMINISTRATION",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 259.78125,
+            "t": 717.7499949137369,
+            "r": 457.0078125,
+            "b": 686.6128946940104,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            45
+          ]
+        }
+      ],
+      "orig": "PRESCRIPTION DRUG USER FEE COVERSHEET FY 2021",
+      "text": "PRESCRIPTION DRUG USER FEE COVERSHEET FY 2021"
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 27.890625,
+            "t": 677.0322570800781,
+            "r": 506.8125,
+            "b": 619.1491902669271,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            261
+          ]
+        }
+      ],
+      "orig": "A completed form must be signed and accompany each new drug or biologic product application. If payment is sent by U.S. mail or courier, please include a copy of this completed form with payment. Payment instructions and fee rates can be found on FDA's website:",
+      "text": "A completed form must be signed and accompany each new drug or biologic product application. If payment is sent by U.S. mail or courier, please include a copy of this completed form with payment. Payment instructions and fee rates can be found on FDA's website:"
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 29.0859375,
+            "t": 618.75,
+            "r": 480.1171875,
+            "b": 605.5765991210938,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            77
+          ]
+        }
+      ],
+      "orig": "http://www.fda.gov/ForIndustry/UserFees/PrescriptionDrugUserFee/ucm119184.htm",
+      "text": "http://www.fda.gov/ForIndustry/UserFees/PrescriptionDrugUserFee/ucm119184.htm"
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 31.078125,
+            "t": 271.05240885416663,
+            "r": 135.46875,
+            "b": 257.8790283203125,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            15
+          ]
+        }
+      ],
+      "orig": "3. PRODUCT NAME",
+      "text": "PRODUCT NAME",
+      "enumerated": true,
+      "marker": "3."
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 31.078125,
+            "t": 256.68143717447913,
+            "r": 245.0390625,
+            "b": 242.31046549479163,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            33
+          ]
+        }
+      ],
+      "orig": "COMIRNATY ( COVID-19 mRNA Vaccine",
+      "text": "COMIRNATY ( COVID-19 mRNA Vaccine"
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 32.2734375,
+            "t": 242.31046549479163,
+            "r": 155.7890625,
+            "b": 227.93949381510413,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            22
+          ]
+        }
+      ],
+      "orig": "(nucleoside modified))",
+      "text": "(nucleoside modified))"
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 272.1328125,
+            "t": 264.26611328125,
+            "r": 414.7734375,
+            "b": 251.09273274739587,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            23
+          ]
+        }
+      ],
+      "orig": "6. USER FEE I.D. NUMBER",
+      "text": "6. USER FEE I.D. NUMBER"
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 271.734375,
+            "t": 249.8951416015625,
+            "r": 335.484375,
+            "b": 236.72176106770837,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            9
+          ]
+        }
+      ],
+      "orig": "PD3017966",
+      "text": "PD3017966"
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/groups/2"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 28.6875,
+            "t": 225.1451416015625,
+            "r": 475.3359375,
+            "b": 195.60481770833337,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            99
+          ]
+        }
+      ],
+      "orig": "7. ARE YOU REDEEMING A PRIORITY REVIEW VOUCHER FOR THE TREATMENT OF TROPICAL DISEASES?[] YES [X] NO",
+      "text": "ARE YOU REDEEMING A PRIORITY REVIEW VOUCHER FOR THE TREATMENT OF TROPICAL DISEASES?[] YES [X] NO",
+      "enumerated": true,
+      "marker": "7."
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 43.828125,
+            "t": 182.43143717447913,
+            "r": 257.390625,
+            "b": 169.258056640625,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            31
+          ]
+        }
+      ],
+      "orig": "PRIORITY REVIEW VOUCHER NUMBER:",
+      "text": "PRIORITY REVIEW VOUCHER NUMBER:",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/groups/3"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 28.2890625,
+            "t": 166.06449381510413,
+            "r": 469.7578125,
+            "b": 136.92333984375,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            90
+          ]
+        }
+      ],
+      "orig": "8. ARE YOU REDEEMING A PRIORITY REVIEW VOUCHER FOR MEDICAL COUNTER MEASURES?[ ] YES [X] NO",
+      "text": "ARE YOU REDEEMING A PRIORITY REVIEW VOUCHER FOR MEDICAL COUNTER MEASURES?[ ] YES [X] NO",
+      "enumerated": true,
+      "marker": "8."
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 43.4296875,
+            "t": 124.149169921875,
+            "r": 257.7890625,
+            "b": 110.57657877604163,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            31
+          ]
+        }
+      ],
+      "orig": "PRIORITY REVIEW VOUCHER NUMBER:",
+      "text": "PRIORITY REVIEW VOUCHER NUMBER:",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 28.6875,
+            "t": 108.181396484375,
+            "r": 511.9921875,
+            "b": 79.83870442708337,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            114
+          ]
+        }
+      ],
+      "orig": "9. IS THIS APPLICATION COVERED BY ANY OF THE FOLLOWING USER FEE EXCEPTIONS? IF SO, CHECK THE APPLICABLE EXCEPTION.",
+      "text": "IS THIS APPLICATION COVERED BY ANY OF THE FOLLOWING USER FEE EXCEPTIONS? IF SO, CHECK THE APPLICABLE EXCEPTION.",
+      "enumerated": true,
+      "marker": "9."
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/groups/4"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 29.8828125,
+            "t": 80.23787434895837,
+            "r": 509.203125,
+            "b": 49.899169921875,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            125
+          ]
+        }
+      ],
+      "orig": "[ ] THE APPLICATION QUALIFIES FOR THE ORPHAN EXCEPTION UNDER SECTION 736(a) (1)(F) of the Federal Food,Drug, and Cosmetic Act",
+      "text": "[ ] THE APPLICATION QUALIFIES FOR THE ORPHAN EXCEPTION UNDER SECTION 736(a) (1)(F) of the Federal Food,Drug, and Cosmetic Act",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "furniture",
+      "label": "page_footer",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 423.140625,
+            "t": 37.125,
+            "r": 541.078125,
+            "b": 26.74593098958337,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            26
+          ]
+        }
+      ],
+      "orig": "FDA-CBER-2021-5683-0013734",
+      "text": "FDA-CBER-2021-5683-0013734"
+    },
+    {
+      "self_ref": "#/texts/17",
+      "parent": {
+        "$ref": "#/groups/6"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 29.484375,
+            "t": 763.2580642700195,
+            "r": 497.6484375,
+            "b": 734.5161285400391,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            90
+          ]
+        }
+      ],
+      "orig": "[ ] THE APPLICATION IS SUBMITTED BY A STATE OR FEDERAL GOVERNMENT ENTITY FO DG D  D D  LFY",
+      "text": "[ ] THE APPLICATION IS SUBMITTED BY A STATE OR FEDERAL GOVERNMENT ENTITY FO DG D  D D  LFY",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/18",
+      "parent": {
+        "$ref": "#/groups/6"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 28.6875,
+            "t": 732.5201568603516,
+            "r": 498.046875,
+            "b": 702.5806376139323,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            32
+          ]
+        }
+      ],
+      "orig": "IO F       F    ON [] YES [X] NO",
+      "text": "IO F       F    ON [] YES [X] NO",
+      "enumerated": false,
+      "marker": ""
+    },
+    {
+      "self_ref": "#/texts/19",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 28.2890625,
+            "t": 703.3790283203125,
+            "r": 482.109375,
+            "b": 675.4354756673177,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            99
+          ]
+        }
+      ],
+      "orig": "If a waiver has been granted, include a copy of the official FDA notification with your submission.",
+      "text": "If a waiver has been granted, include a copy of the official FDA notification with your submission."
+    },
+    {
+      "self_ref": "#/texts/20",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 30.6796875,
+            "t": 671.8427327473959,
+            "r": 147.8203125,
+            "b": 657.0725708007812,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            19
+          ]
+        }
+      ],
+      "orig": "Privacy Act Notice:",
+      "text": "Privacy Act Notice:",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/21",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 30.28125,
+            "t": 657.8709615071615,
+            "r": 509.203125,
+            "b": 415.1612548828125,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            1316
+          ]
+        }
+      ],
+      "orig": "This notice is provided pursuant to the Privacy Act of 1974, 5 U.S.C. 552a. The collection of this information is authorized by 21 U.S.C. 371, 379, 379e, 379h, 379h-1, 379j, 379j1       )(   )(  ' - 42 U.S.C. 3101. FDA will use the information to assess, collect and process user fee payments, and, facilitate debt collection under the Debt Collection Improvement Act. FDA may disclose information to courts and the Department of Justice in the context of litigation and requests for legal advice; to other Federal agencies in response to subpoenas issued by such agencies; to HHS and FDA employees and contractors to per r r  r a   sss   rrand General Services Administration for records management inspections; to the Department of Homeland Security and other Federal agencies and contractors in order to respond to system breaches; to banks in order to process payment made by credit card; to Dun and Bradstreet to validate submitter contact information, and to other entities as permitted under the Debt Collection Improvement Act. Furnishing the requested information is mandatory. Failure to supply the information could prevent FDA from processing user fee payments. Additional detail regarding FDA's use of information is available online: http://www.fda.gov/RegulatoryInformation/FOI/PrivacyAct/default.htm.",
+      "text": "This notice is provided pursuant to the Privacy Act of 1974, 5 U.S.C. 552a. The collection of this information is authorized by 21 U.S.C. 371, 379, 379e, 379h, 379h-1, 379j, 379j1       )(   )(  ' - 42 U.S.C. 3101. FDA will use the information to assess, collect and process user fee payments, and, facilitate debt collection under the Debt Collection Improvement Act. FDA may disclose information to courts and the Department of Justice in the context of litigation and requests for legal advice; to other Federal agencies in response to subpoenas issued by such agencies; to HHS and FDA employees and contractors to per r r  r a   sss   rrand General Services Administration for records management inspections; to the Department of Homeland Security and other Federal agencies and contractors in order to respond to system breaches; to banks in order to process payment made by credit card; to Dun and Bradstreet to validate submitter contact information, and to other entities as permitted under the Debt Collection Improvement Act. Furnishing the requested information is mandatory. Failure to supply the information could prevent FDA from processing user fee payments. Additional detail regarding FDA's use of information is available online: http://www.fda.gov/RegulatoryInformation/FOI/PrivacyAct/default.htm."
+    },
+    {
+      "self_ref": "#/texts/22",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 31.4765625,
+            "t": 412.76611328125,
+            "r": 133.078125,
+            "b": 397.5967610677083,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            14
+          ]
+        }
+      ],
+      "orig": "OMB Statement:",
+      "text": "OMB Statement:",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/23",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 30.28125,
+            "t": 397.9959309895833,
+            "r": 510.0,
+            "b": 326.14111328125,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            441
+          ]
+        }
+      ],
+      "orig": "Public reporting burden for this collection of information is estimated to average 30 minutes per response, including the time for reviewing instructions, searching existing data sources, gathering and maintaining the data needed, and completing and reviewing the collection of information. Send comments regarding this burden estimate or any other aspect of this collection of information, including suggestions for reducing this burden to:",
+      "text": "Public reporting burden for this collection of information is estimated to average 30 minutes per response, including the time for reviewing instructions, searching existing data sources, gathering and maintaining the data needed, and completing and reviewing the collection of information. Send comments regarding this burden estimate or any other aspect of this collection of information, including suggestions for reducing this burden to:"
+    },
+    {
+      "self_ref": "#/texts/24",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 30.28125,
+            "t": 323.7459309895833,
+            "r": 213.5625,
+            "b": 294.6048177083333,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            39
+          ]
+        }
+      ],
+      "orig": "Department of Health and Human Services",
+      "text": "Department of Health and Human Services"
+    },
+    {
+      "self_ref": "#/texts/25",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 30.6796875,
+            "t": 294.6048177083333,
+            "r": 214.359375,
+            "b": 237.12093098958337,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            117
+          ]
+        },
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 252.609375,
+            "t": 322.9475504557292,
+            "r": 500.8359375,
+            "b": 266.6612548828125,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            118,
+            284
+          ]
+        }
+      ],
+      "orig": "Food and Drug Administration Office of Chief Information Officer Paper Reduction Act (PRA) Staff PRAStaff@fda.hhs.gov An agency may not conduct or sponsor, and a person is not required to respond to, a collection of information unless it displays a currently valid OMB control number.",
+      "text": "Food and Drug Administration Office of Chief Information Officer Paper Reduction Act (PRA) Staff PRAStaff@fda.hhs.gov An agency may not conduct or sponsor, and a person is not required to respond to, a collection of information unless it displays a currently valid OMB control number."
+    },
+    {
+      "self_ref": "#/texts/26",
+      "parent": {
+        "$ref": "#/groups/7"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 32.671875,
+            "t": 231.5322265625,
+            "r": 231.4921875,
+            "b": 203.58870442708337,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            55
+          ]
+        }
+      ],
+      "orig": "PRINTED NAME AND SIGNATURE OF AUTHORIZED REPRESENTATIVE",
+      "text": "PRINTED NAME AND SIGNATURE OF AUTHORIZED REPRESENTATIVE"
+    },
+    {
+      "self_ref": "#/texts/27",
+      "parent": {
+        "$ref": "#/groups/7"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 35.0625,
+            "t": 197.20157877604163,
+            "r": 150.2109375,
+            "b": 184.0281982421875,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            19
+          ]
+        }
+      ],
+      "orig": "Neda Aghajani Memar",
+      "text": "Neda Aghajani Memar"
+    },
+    {
+      "self_ref": "#/texts/28",
+      "parent": {
+        "$ref": "#/groups/7"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 147.421875,
+            "t": 203.58870442708337,
+            "r": 255.0,
+            "b": 178.040283203125,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            213
+          ]
+        },
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 271.734375,
+            "t": 232.33060709635413,
+            "r": 307.1953125,
+            "b": 216.7620849609375,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            214,
+            219
+          ]
+        }
+      ],
+      "orig": "Digitally signed by Neda Aghajani Memar DN: cn=Neda Aghajani Memar, o, ou, email=neda aghajanimemar@pfizer com, c=US Date: 2021.04.20 09:40:33 -04'00 Reason: I attest to the accuracy and integrity of this document TITLE",
+      "text": "Digitally signed by Neda Aghajani Memar DN: cn=Neda Aghajani Memar, o, ou, email=neda aghajanimemar@pfizer com, c=US Date: 2021.04.20 09:40:33 -04'00 Reason: I attest to the accuracy and integrity of this document TITLE"
+    },
+    {
+      "self_ref": "#/texts/29",
+      "parent": {
+        "$ref": "#/groups/7"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 392.0625,
+            "t": 232.33060709635413,
+            "r": 426.328125,
+            "b": 216.7620849609375,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            4
+          ]
+        }
+      ],
+      "orig": "DATE",
+      "text": "DATE"
+    },
+    {
+      "self_ref": "#/texts/30",
+      "parent": {
+        "$ref": "#/groups/7"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 275.3203125,
+            "t": 205.18546549479163,
+            "r": 316.7578125,
+            "b": 191.21370442708337,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            9
+          ]
+        }
+      ],
+      "orig": "Director,",
+      "text": "Director,"
+    },
+    {
+      "self_ref": "#/texts/31",
+      "parent": {
+        "$ref": "#/groups/7"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 275.3203125,
+            "t": 187.62093098958337,
+            "r": 390.46875,
+            "b": 173.649169921875,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            25
+          ]
+        }
+      ],
+      "orig": "Global Regulatory Affairs",
+      "text": "Global Regulatory Affairs"
+    },
+    {
+      "self_ref": "#/texts/32",
+      "parent": {
+        "$ref": "#/groups/7"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 402.8203125,
+            "t": 200.7943115234375,
+            "r": 450.234375,
+            "b": 188.4193115234375,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            9
+          ]
+        }
+      ],
+      "orig": "4/20/2021",
+      "text": "4/20/2021"
+    },
+    {
+      "self_ref": "#/texts/33",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 29.0859375,
+            "t": 169.6572265625,
+            "r": 344.6484375,
+            "b": 156.48384602864587,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            48
+          ]
+        }
+      ],
+      "orig": "11. USER FEE PAYMENT AMOUNT FOR THIS APPLICATION",
+      "text": "11. USER FEE PAYMENT AMOUNT FOR THIS APPLICATION"
+    },
+    {
+      "self_ref": "#/texts/34",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 29.484375,
+            "t": 155.2862548828125,
+            "r": 107.9765625,
+            "b": 141.71366373697913,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            13
+          ]
+        }
+      ],
+      "orig": "$2,875,842.00",
+      "text": "$2,875,842.00"
+    },
+    {
+      "self_ref": "#/texts/35",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 29.484375,
+            "t": 140.11690266927087,
+            "r": 157.78125,
+            "b": 125.74593098958337,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            21
+          ]
+        }
+      ],
+      "orig": "Form FDA 3397 (04/19)",
+      "text": "Form FDA 3397 (04/19)"
+    },
+    {
+      "self_ref": "#/texts/36",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "furniture",
+      "label": "page_footer",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 423.5390625,
+            "t": 37.125,
+            "r": 541.078125,
+            "b": 26.74593098958337,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            26
+          ]
+        }
+      ],
+      "orig": "FDA-CBER-2021-5683-0013735",
+      "text": "FDA-CBER-2021-5683-0013735"
+    }
+  ],
+  "pictures": [],
+  "tables": [
+    {
+      "self_ref": "#/tables/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "table",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 30.129003524780273,
+            "t": 603.1319885253906,
+            "r": 515.3429565429688,
+            "b": 276.41998291015625,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            0
+          ]
+        }
+      ],
+      "captions": [],
+      "references": [],
+      "footnotes": [],
+      "data": {
+        "table_cells": [
+          {
+            "bbox": {
+              "l": 34.2441,
+              "t": 195.12239999999997,
+              "r": 234.52409999999995,
+              "b": 289.4484000000001,
+              "coord_origin": "TOPLEFT"
+            },
+            "row_span": 1,
+            "col_span": 1,
+            "start_row_offset_idx": 0,
+            "end_row_offset_idx": 1,
+            "start_col_offset_idx": 0,
+            "end_col_offset_idx": 1,
+            "text": "1. APPLICANT'S NAME AND ADDRESS %LR17HFK 0DQXIDFWXULQJ *PE+ $Q GHU *ROGJUXEH \ufffd\ufffd \ufffd\ufffd\ufffd\ufffd\ufffd 0DLQ] *HUPDQ\\",
+            "column_header": false,
+            "row_header": false,
+            "row_section": false,
+            "fillable": false
+          },
+          {
+            "bbox": {
+              "l": 275.0005,
+              "t": 195.12239999999997,
+              "r": 492.94450000000023,
+              "b": 246.02776800000004,
+              "coord_origin": "TOPLEFT"
+            },
+            "row_span": 1,
+            "col_span": 1,
+            "start_row_offset_idx": 0,
+            "end_row_offset_idx": 1,
+            "start_col_offset_idx": 1,
+            "end_col_offset_idx": 2,
+            "text": "4. BLA SUBMISSION TRACKING NUMBER (STN) / NDA NUMBER 125742",
+            "column_header": false,
+            "row_header": false,
+            "row_section": false,
+            "fillable": false
+          },
+          {
+            "bbox": {
+              "l": 278.7445,
+              "t": 329.36640000000006,
+              "r": 501.84849999999994,
+              "b": 500.21176800000035,
+              "coord_origin": "TOPLEFT"
+            },
+            "row_span": 1,
+            "col_span": 1,
+            "start_row_offset_idx": 1,
+            "end_row_offset_idx": 2,
+            "start_col_offset_idx": 1,
+            "end_col_offset_idx": 2,
+            "text": "5. DOES THIS APPLICATION REQUIRE CLINICAL DATA FOR APPROVAL? [X] YES [ ] NO IF YOUR RESPONSE IS \"NO\", STOP HERE AND SIGN THIS FORM. IF RESPONSE IS \"YES\", CHECK THE APPROPRIATE RESPONSE BELOW: [X] THE REQUIRED CLINICAL DATA ARE CONTAINED IN THE APPLICATION [ ] THE REQUIRED CLINICAL DATA ARE SUBMITTED BY REFERENCE TO:",
+            "column_header": false,
+            "row_header": false,
+            "row_section": false,
+            "fillable": false
+          },
+          {
+            "bbox": {
+              "l": 34.244500000000016,
+              "t": 336.05040000000037,
+              "r": 243.26050000000004,
+              "b": 404.3827,
+              "coord_origin": "TOPLEFT"
+            },
+            "row_span": 1,
+            "col_span": 1,
+            "start_row_offset_idx": 1,
+            "end_row_offset_idx": 2,
+            "start_col_offset_idx": 0,
+            "end_col_offset_idx": 1,
+            "text": "2. NAME AND TELEPHONE NUMBER OF REPRESENTATIVE 1HGD $JKDMDQL 0HPDU \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd",
+            "column_header": false,
+            "row_header": false,
+            "row_section": false,
+            "fillable": false
+          }
+        ],
+        "num_rows": 2,
+        "num_cols": 2,
+        "orientation": "rot_0",
+        "grid": [
+          [
+            {
+              "bbox": {
+                "l": 34.2441,
+                "t": 195.12239999999997,
+                "r": 234.52409999999995,
+                "b": 289.4484000000001,
+                "coord_origin": "TOPLEFT"
+              },
+              "row_span": 1,
+              "col_span": 1,
+              "start_row_offset_idx": 0,
+              "end_row_offset_idx": 1,
+              "start_col_offset_idx": 0,
+              "end_col_offset_idx": 1,
+              "text": "1. APPLICANT'S NAME AND ADDRESS %LR17HFK 0DQXIDFWXULQJ *PE+ $Q GHU *ROGJUXEH \ufffd\ufffd \ufffd\ufffd\ufffd\ufffd\ufffd 0DLQ] *HUPDQ\\",
+              "column_header": false,
+              "row_header": false,
+              "row_section": false,
+              "fillable": false
+            },
+            {
+              "bbox": {
+                "l": 275.0005,
+                "t": 195.12239999999997,
+                "r": 492.94450000000023,
+                "b": 246.02776800000004,
+                "coord_origin": "TOPLEFT"
+              },
+              "row_span": 1,
+              "col_span": 1,
+              "start_row_offset_idx": 0,
+              "end_row_offset_idx": 1,
+              "start_col_offset_idx": 1,
+              "end_col_offset_idx": 2,
+              "text": "4. BLA SUBMISSION TRACKING NUMBER (STN) / NDA NUMBER 125742",
+              "column_header": false,
+              "row_header": false,
+              "row_section": false,
+              "fillable": false
+            }
+          ],
+          [
+            {
+              "bbox": {
+                "l": 34.244500000000016,
+                "t": 336.05040000000037,
+                "r": 243.26050000000004,
+                "b": 404.3827,
+                "coord_origin": "TOPLEFT"
+              },
+              "row_span": 1,
+              "col_span": 1,
+              "start_row_offset_idx": 1,
+              "end_row_offset_idx": 2,
+              "start_col_offset_idx": 0,
+              "end_col_offset_idx": 1,
+              "text": "2. NAME AND TELEPHONE NUMBER OF REPRESENTATIVE 1HGD $JKDMDQL 0HPDU \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd",
+              "column_header": false,
+              "row_header": false,
+              "row_section": false,
+              "fillable": false
+            },
+            {
+              "bbox": {
+                "l": 278.7445,
+                "t": 329.36640000000006,
+                "r": 501.84849999999994,
+                "b": 500.21176800000035,
+                "coord_origin": "TOPLEFT"
+              },
+              "row_span": 1,
+              "col_span": 1,
+              "start_row_offset_idx": 1,
+              "end_row_offset_idx": 2,
+              "start_col_offset_idx": 1,
+              "end_col_offset_idx": 2,
+              "text": "5. DOES THIS APPLICATION REQUIRE CLINICAL DATA FOR APPROVAL? [X] YES [ ] NO IF YOUR RESPONSE IS \"NO\", STOP HERE AND SIGN THIS FORM. IF RESPONSE IS \"YES\", CHECK THE APPROPRIATE RESPONSE BELOW: [X] THE REQUIRED CLINICAL DATA ARE CONTAINED IN THE APPLICATION [ ] THE REQUIRED CLINICAL DATA ARE SUBMITTED BY REFERENCE TO:",
+              "column_header": false,
+              "row_header": false,
+              "row_section": false,
+              "fillable": false
+            }
+          ]
+        ]
+      },
+      "annotations": []
+    }
+  ],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {
+    "1": {
+      "size": {
+        "width": 612.0,
+        "height": 792.0
+      },
+      "page_no": 1
+    },
+    "2": {
+      "size": {
+        "width": 612.0,
+        "height": 792.0
+      },
+      "page_no": 2
+    }
+  }
+}

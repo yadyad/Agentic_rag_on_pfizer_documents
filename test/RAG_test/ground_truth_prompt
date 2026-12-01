@@ -1,0 +1,17 @@
+You are a RAG evaluation engineer building a ground-truth benchmark dataset.
+Read the attached document(s) and generate [N] Q&A pairs per document in JSON format.
+
+Distribute the questions across these exact categories:
+1. Direct Lookup (single-chunk factual retrieval, paraphrased so it doesn't copy exact wording)
+2. Numerical / Table Extraction (exact figures, dates, or table values)
+3. Multi-Hop Synthesis (requires combining facts from at least 2 different pages/sections)
+4. Nuance / Exception Reasoning (tests footnotes, deleted records, audit trails, or conditions)
+5. Adversarial / Unanswerable (asks about a plausible detail NOT in the text, or a false premise; ground truth must state it is not supported)
+
+For each item, output:
+- "document": filename
+- "query_type": one of the 5 categories above
+- "question": natural user query (avoid copying verbatim phrases from the text)
+- "ground_truth_answer": concise, complete answer strictly supported by the text
+- "source_pages": list of exact page numbers containing the evidence
+- "key_facts": 2-4 atomic facts that MUST appear in a passing RAG answer
