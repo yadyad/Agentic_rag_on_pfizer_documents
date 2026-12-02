@@ -1,47 +1,52 @@
-from __future__ import annotations
 
-from typing import Union, Optional, Sequence
-from query_transformation import QueryTransformer, TransformationType, TransformationResult
-import asyncio
-from google import genai
-from google.genai import types
-from config.base_config import get_config
+from __future__ import annotations
 
 import time
 from dataclasses import dataclass, field
 from typing import Any, Optional
+from typing import Union, Sequence
 
+from groq.types.chat import ChatCompletionMessageParam, ChatCompletionSystemMessageParam, ChatCompletionUserMessageParam
 from qdrant_client import models
 
+from config.base_config import get_config
+from cross_encoder_reranker import CrossEncoderReranker
 from hybrid_retriever import (
     QdrantHybridRetriever,
     RetrievedChunk,
     TransformationResult,
 )
-from reranker import CrossEncoderReranker
+from query_transformation import QueryTransformer, TransformationType, TransformationResult
+import os
+from groq import AsyncGroq
 
 
+async def transform_query(
+    query: str,
+    transformation_type: Union[TransformationType, str],
+    *,
+    conversation_history: Optional[Sequence[dict[str, str]]] = None,
+    model: str = "openai/gpt-oss-120b",
+    timeout: float = 15.0,
+) -> TransformationResult:
+    api_key = os.getenv("GROQ_API_KEY")
+    if not api_key:
+        raise ValueError("GROQ_API_KEY environment variable is not set.")
 
-async def transform_query(query: str,
-                          transformation_type: Union[TransformationType, str],
-                          *,
-                          conversation_history: Optional[Sequence[dict[str, str]]] = None,
-                          model: str = "gemini-3.5-flash",
-                          ) -> TransformationResult:
-    async with genai.Client().aio as aclient:
+    async with AsyncGroq(api_key=api_key, timeout=timeout) as aclient:
 
-        async def gemini_adapter(system_prompt: str, user_prompt: str) -> str:
-            response = await aclient.models.generate_content(
+        async def groq_adapter(system_prompt: str, user_prompt: str) -> str:
+            response = await aclient.chat.completions.create(
                 model=model,
-                contents=user_prompt,
-                config=types.GenerateContentConfig(
-                    system_instruction=system_prompt,
-                    temperature=0.2,
-                ),
+                messages  = [
+                ChatCompletionSystemMessageParam(role="system", content=system_prompt),
+                ChatCompletionUserMessageParam(role="user", content=user_prompt),
+                ],
+                temperature=0.2,
             )
-            return response.text or ""
+            return response.choices[0].message.content or ""
 
-        transformer = QueryTransformer(llm_fn=gemini_adapter)
+        transformer = QueryTransformer(llm_fn=groq_adapter)
         return await transformer.transform(
             query,
             transformation_type,
@@ -77,11 +82,10 @@ class RetrievalPipeline:
 
     def run(
         self,
-        query: str,
+        transformation: TransformationResult,
         query_filter: Optional[models.Filter] = None,
-    ) -> RetrievalResult:
+    ):
         t0 = time.perf_counter()
-        transformation = asyncio.run(transform_query(query,self.cfg.retrieval.query_transformation.strategy))
         candidates, stage1_meta = self._retriever.retrieve(
             transformation=transformation,
             query_filter=query_filter,
@@ -107,5 +111,7 @@ class RetrievalPipeline:
                 "query_transform_fallback": transformation.used_fallback,
                 **stage1_meta,
                 "final_chunk_count": len(final_chunks),
+
             },
         )
+

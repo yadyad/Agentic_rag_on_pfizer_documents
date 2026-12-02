@@ -18,11 +18,14 @@ ingestion:
 embedding:
   model_name: "sentence-transformers/all-MiniLM-L6-v2" # embedding model name in huggingface
   model: "all-MiniLM-L6-v2" #model used for embedding
+  sparse_model_name: "Qdrant/bm25" # embedding model used for lexical search
   dimensions: 1024
   batch_size: 32 #batch used for embedding
   max_sequence_length: 512 #the max token processed by the model
   upsert_batch_size: 64 #no of batches in upsert
   recreate_collection: False #set true when overwriting collection
+  dense_vector_name: "dense"
+  sparse_vector_name: "sparse"
 
 retrieval:
   strategy: "hybrid"        # vector, bm25, or hybrid
@@ -34,9 +37,14 @@ retrieval:
   query_transformation:
     #strategy used for query transformation
     #strategy: "rewrite"
-    #strategy: "multi_query"
-    strategy: "hyde"
+    strategy: "multi_query"
+    #strategy: "hyde"
 
+  hybrid_retriever:
+    prefetch_limit: 100 #
+    rrf_limit: 40
+  cross_encoder_reranker:
+    top_k: 5
 
 generation:
   model: "gpt-4o"

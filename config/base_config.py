@@ -29,17 +29,29 @@ class IngestionConfig(BaseModel):
 class EmbeddingConfig(BaseModel):
     model_name: str
     model: str
+    sparse_model_name: str
     dimensions: int = Field(gt=0)
     batch_size: int
     max_sequence_length: int = Field(gt=0)
     upsert_batch_size: int = Field(gt=0)
     recreate_collection: bool
+    dense_vector_name: str
+    sparse_vector_name: str
 
 class QueryTransformationConfig(BaseModel):
     strategy: Literal["rewrite","multi_query","hyde"]
 
+class HybridRetrieverConfig(BaseModel):
+    prefetch_limit: int = Field(gt=0)
+    rrf_limit: int = Field(gt=0)
+
+class CrossEncoderRerankerConfig(BaseModel):
+    top_k: int = Field(gt=0)
+
 class RetrievalConfig(BaseModel):
     query_transformation: QueryTransformationConfig
+    hybrid_retriever: HybridRetrieverConfig
+    cross_encoder_reranker: CrossEncoderRerankerConfig
     strategy: Literal["vector", "bm25", "hybrid"]
     alpha: float = Field(ge=0.0, le=1.0)
     top_k: int = Field(gt=0)

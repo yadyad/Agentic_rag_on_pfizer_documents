@@ -39,6 +39,8 @@ from dotenv import load_dotenv
 from qdrant_client import QdrantClient, models
 from sentence_transformers import SentenceTransformer
 from config.base_config import get_config
+from fastembed import SparseTextEmbedding
+
 
 
 class DocumentEmbedder:
@@ -49,20 +51,26 @@ class DocumentEmbedder:
         input_file: str | Path,
         qdrant_path: str | Path,
         model_name: str = "BAAI/bge-small-en-v1.5",
+        sparse_model_name: str = "Qdrant/bm25",
         collection_name: str = "pfizer_documents",
         log_dir: str | Path | None = None,
         batch_size: int = 32,
         max_sequence_length: int = 512,
         upsert_batch_size: int = 64,
         recreate_collection: bool = False,
+        dense_vector_name: str = "dense",
+        sparse_vector_name: str = "sparse",
     ) -> None:
         self.input_file = Path(input_file)
         self.qdrant_path = Path(qdrant_path)
         self.model_name = model_name
+        self.sparse_model_name = sparse_model_name
         self.collection_name = collection_name
         self.batch_size = batch_size
         self.upsert_batch_size = upsert_batch_size
         self.recreate_collection = recreate_collection
+        self.dense_vector_name = dense_vector_name
+        self.sparse_vector_name = sparse_vector_name
 
         self.log_dir = Path(log_dir) if log_dir else self.qdrant_path.parent / (
             "embedded_documents"
@@ -82,13 +90,14 @@ class DocumentEmbedder:
 
         self.logger.info("Loading embedding model: %s", model_name)
         self.model = SentenceTransformer(model_name)
+        self.sparse_model = SparseTextEmbedding(model_name=self.sparse_model_name)
 
         # Keep the model's supported context length within the requested limit.
         self.model.max_seq_length = min(
             max_sequence_length,
             self.model.max_seq_length,
         )
-        self.vector_size = self.model.get_sentence_embedding_dimension()
+        self.vector_size = self.model.get_embedding_dimension()
 
         if not self.vector_size:
             raise ValueError("Could not determine embedding dimension.")
@@ -228,37 +237,47 @@ class DocumentEmbedder:
         if not exists:
             self.client.create_collection(
                 collection_name=self.collection_name,
-                vectors_config=models.VectorParams(
-                    size=self.vector_size,
-                    distance=models.Distance.COSINE,
-                ),
+                vectors_config={
+                    self.dense_vector_name: models.VectorParams(
+                        size=self.vector_size,
+                        distance=models.Distance.COSINE,
+                    )
+                },
+                sparse_vectors_config={
+                    self.sparse_vector_name: models.SparseVectorParams(
+                        modifier=models.Modifier.IDF,  # Required for BM25 server-side IDF
+                    )
+                },
             )
             self.logger.info(
-                "Created Qdrant collection '%s'.",
+                "Created hybrid Qdrant collection '%s'.",
                 self.collection_name,
             )
             return
 
-        # Fail early if the existing collection has an incompatible vector size.
+            # Validate existing collection has the expected named dense + sparse vectors
         collection_info = self.client.get_collection(self.collection_name)
         vector_config = collection_info.config.params.vectors
+        sparse_config = collection_info.config.params.sparse_vectors or {}
 
-        if isinstance(vector_config, dict):
-            if "" in vector_config:
-                vector_config = vector_config[""]
-            else:
-                raise ValueError(
-                    "The existing collection uses named vectors. "
-                    "This embedder expects a single unnamed vector."
-                )
+        if not isinstance(vector_config, dict) or self.dense_vector_name not in vector_config:
+            raise ValueError(
+                f"Collection '{self.collection_name}' is missing named dense vector "
+                f"'{self.dense_vector_name}'. Run with recreate_collection=True."
+            )
 
-        existing_size = vector_config.size
+        if self.sparse_vector_name not in sparse_config:
+            raise ValueError(
+                f"Collection '{self.collection_name}' is missing sparse vector "
+                f"'{self.sparse_vector_name}'. Run with recreate_collection=True."
+            )
+
+        existing_size = vector_config[self.dense_vector_name].size
         if existing_size != self.vector_size:
             raise ValueError(
                 f"Collection '{self.collection_name}' has vector size "
                 f"{existing_size}, but model '{self.model_name}' produces "
-                f"{self.vector_size}. Use a different collection name or "
-                "recreate the collection intentionally."
+                f"{self.vector_size}."
             )
 
         self.logger.info(
@@ -307,15 +326,25 @@ class DocumentEmbedder:
                 show_progress_bar=True,
             )
 
+            # Generate BM25 sparse vectors for the same batch
+            sparse_vectors = list(self.sparse_model.embed(texts_batch))
+
             points = [
                 models.PointStruct(
                     id=point_id,
-                    vector=vector.tolist(),
+                    vector={
+                        self.dense_vector_name: vector.tolist(),
+                        self.sparse_vector_name: models.SparseVector(
+                            indices=s_vec.indices.tolist(),
+                            values=s_vec.values.tolist(),
+                        ),
+                    },
                     payload=payload,
                 )
-                for point_id, vector, payload in zip(
+                for point_id, vector, s_vec, payload in zip(
                     ids_batch,
                     vectors,
+                    sparse_vectors,
                     payloads_batch,
                 )
             ]
@@ -451,12 +480,15 @@ if __name__ == "__main__":
         input_file=INPUT_FILE,
         qdrant_path=QDRANT_PATH,
         model_name=cfg.embedding.model,
-        collection_name=os.getenv("pfizer_documents"),
+        sparse_model_name=cfg.embedding.sparse_model_name,
+        collection_name=os.getenv("QDRANT_COLLECTION","pfizer_documents"),
         log_dir=cfg.root_dir / "Data" / "embedded_documents",
         batch_size=cfg.embedding.batch_size,
-        max_sequence_length=cfg.embedding.max_seq_length,
+        max_sequence_length=cfg.embedding.max_sequence_length,
         upsert_batch_size=cfg.embedding.upsert_batch_size,
         recreate_collection=cfg.embedding.recreate_collection,
+        dense_vector_name=cfg.embedding.dense_vector_name,
+        sparse_vector_name=cfg.embedding.sparse_vector_name,
     )
 
     try:

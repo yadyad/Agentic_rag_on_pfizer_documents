@@ -44,7 +44,7 @@ class QueryTransformer:
         self,
         llm_fn: LLMCallable,
         *,
-        timeout_seconds: float = 15.0,
+        timeout_seconds: float = 10.0,
         max_retries: int = 2,
         retry_base_delay: float = 0.5,
         default_num_queries: int = 4,
@@ -108,6 +108,7 @@ class QueryTransformer:
                     cleaned_query, target_count
                 )
                 raw = await self._call_llm_with_retries(system_prompt, user_prompt)
+                print(raw)
                 transformed = self._parse_multi_query_output(
                     raw,
                     original_query=cleaned_query,

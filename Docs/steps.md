@@ -83,4 +83,46 @@ The experimental setup for embedding
       * prompt ingestion - separates into system, uses queries and conversation history
 
 2) ### Hybrid Retriever ###
-3) 
+   1) Combines two parallel searches inside Qdrant to maximize **recall** (fetching the top 30–100 candidate chunks):
+      - **Dense Vector Search:** Uses `SentenceTransformer` (`normalize_embeddings=True`) to capture semantic meaning and conceptual matches.
+      - **Sparse Keyword Search (BM25):** Uses `FastEmbed` (`Qdrant/bm25`) for exact lexical matching—catching drug codes, protocol IDs, acronyms, and domain jargon that dense vectors miss.
+      - **Metadata / RBAC Filtering:** Applies Qdrant `models.Filter` during graph traversal (pre-filtering) so unauthorized or out-of-scope chunks are skipped before ranking.
+   2) **Query Routing (HyDE Handling):**
+      - For `rewrite` and `multi_query`, `transformed_queries` are sent to both dense and sparse encoders.
+      - For `hyde`, `transformed_queries` (the hypothetical passage) is sent only to the **dense** encoder, while `original_query` is sent to the **sparse (BM25)** encoder so hallucinated LLM terms do not pollute exact keyword matching.
+   3) **Result Fusion (Reciprocal Rank Fusion - RRF):**
+      - Because dense cosine similarity and sparse BM25 scores operate on incompatible scales, all dense and sparse branches are submitted as `models.Prefetch` sub-queries in a single `client.query_points()` call.
+      - Qdrant executes RRF server-side (`models.RrfQuery`, default `k=60`), merging lists by rank position and returning only the top `rrf_limit` (e.g., 40) payloads over the network.
+   4) The problems handled during hybrid retrieval involve:
+      - **Provider lock-in:** Decoupled behind `DenseEmbedder` and `SparseEmbedder` Python `Protocol` interfaces so embedding models can be swapped without touching retriever logic.
+      - **Empty sparse vectors:** Queries containing only stopwords produce empty sparse `indices`; those branches are skipped rather than sending invalid vectors to Qdrant.
+      - **Missing or blank payload text:** Points missing the `"text"` payload key are filtered out and logged in `metadata["dropped_empty_payloads"]` before reaching the reranker.
+      - **Accidental RBAC filter bypass:** `require_filter=True` raises a `ValueError` if a caller forgets to pass a `query_filter`.
+      - **Config mismatches:** Fails fast at startup if `prefetch_limit < rrf_limit` or `rrf_k <= 0`.
+
+<mark>Important prerequisite for Hybrid Search: the Qdrant collection must be created with named vectors (`"dense"` + `"sparse"` with `Modifier.IDF` for server-side BM25 IDF). Also ensure `FastEmbedSparse` uses `embed()` during ingestion and `query_embed()` during retrieval.</mark>
+
+3) ### Cross-Encoder Reranker ###
+   1) Takes the top 30–50 fused candidates from Stage 1 and prioritizes **precision**, narrowing them down to the final **top 5–10 chunks** for the LLM prompt.
+   2) Uses a Cross-Encoder model (e.g., `Xenova/ms-marco-MiniLM-L-6-v2` via `FastEmbed` `TextCrossEncoder`, wrapped in a `RerankerModel` `Protocol`).
+   3) Always scores `(original_query, chunk.text)` pairs—never scoring against a HyDE passage or a single rewrite—so relevance is judged against the user's true intent.
+   4) Supports optional `min_score` thresholding to drop low-confidence chunks.
+   5) The problems handled during reranking involve:
+      - **Reranker failure / timeout / OOM:** Catches exceptions, logs the error, sets `used_rerank_fallback=True`, and safely returns the top-K Stage 1 RRF results instead of crashing the request.
+      - **Zero candidates from Stage 1:** Short-circuits cleanly and returns an empty list without calling the reranker model.
+      - **Score count mismatch:** Raises an explicit error (triggering the fallback) if the model returns a different number of scores than input candidates.
+
+4) ### Retrieval Pipeline Orchestrator ###
+   1) Connects `QdrantHybridRetriever` (Stage 1 & RRF) and `CrossEncoderReranker` (Stage 2) into a single reusable `RetrievalPipeline.run()` entry point consuming `TransformationResult`.
+   2) Returns an immutable `RetrievalResult` dataclass containing:
+   ```python
+   RetrievalResult(
+       original_query=...,
+       chunks=[...],              # Final top-K RetrievedChunk objects
+       used_rerank_fallback=...,  # True if reranker failed and fell back to RRF
+       rerank_error=...,          # Error type and message if fallback triggered
+       stage1_latency_ms=...,     # Hybrid search + RRF latency
+       stage2_latency_ms=...,     # Cross-encoder reranking latency
+       total_latency_ms=...,      # End-to-end retrieval latency
+       metadata={...},            # Strategy, branch counts, dropped payloads, final count
+   )
