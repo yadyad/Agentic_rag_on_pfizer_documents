@@ -110,25 +110,7 @@ QDRANT_COLLECTION=pfizer_documents
 QDRANT_PATH=/path/to/vector_store
 ```
 
-### Configuration
-
-Settings are read through `get_config()` (`config/base_config.py`). The keys used by the code are:
-
-| Key | Used for |
-|---|---|
-| `root_dir` | Project root for the `Data/` folders |
-| `embedding.model` / `embedding.model_name` | Dense embedding model |
-| `embedding.sparse_model_name` | Sparse (BM25) model |
-| `embedding.dense_vector_name`, `embedding.sparse_vector_name` | Named vectors in Qdrant |
-| `embedding.batch_size`, `embedding.upsert_batch_size`, `embedding.max_sequence_length`, `embedding.recreate_collection` | Embedding and indexing behaviour |
-| `ingestion.max_tokens`, `ingestion.use_contextualized_text`, `ingestion.merge_peers` | Chunking behaviour |
-| `retrieval.hybrid_retriever.prefetch_limit`, `retrieval.hybrid_retriever.rrf_limit` | Candidates per branch and after fusion |
-| `retrieval.cross_encoder_reranker.top_k` | Final number of chunks returned |
-| `retrieval.query_transformation.strategy` | `rewrite`, `multi_query` or `hyde` |
-
 ## Usage
-
-Run the stages in order from the project root:
 
 ```bash
 # 1. Convert PDFs (all PDFs in Data/Pfizer_sample_20, or a single file)
