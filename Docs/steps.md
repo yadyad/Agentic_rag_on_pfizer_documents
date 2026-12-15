@@ -126,3 +126,9 @@ The experimental setup for embedding
        total_latency_ms=...,      # End-to-end retrieval latency
        metadata={...},            # Strategy, branch counts, dropped payloads, final count
    )
+   
+## Experiment ##
+Use MLFlow for experiments  
+The mlflow server can be started using the following url  
+mlflow server --backend-store-uri sqlite:///C:/Users/yadhu/PycharmProjects/Agentic_rag_on_pfizer_documents/mlflow.db --host 127.0.0.1 --port 5000  
+
