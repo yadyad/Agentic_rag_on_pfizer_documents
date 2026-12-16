@@ -124,7 +124,7 @@ class QueryTransformer:
 
             else:
                 raise ValueError(f"Unsupported strategy: {strategy}")
-
+            print("###############inside transformation function##################")
             elapsed_ms = (time.perf_counter() - start) * 1000
             return TransformationResult(
                 original_query=cleaned_query,

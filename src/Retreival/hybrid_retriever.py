@@ -8,15 +8,16 @@ from qdrant_client import QdrantClient, models
 TransformationType = Literal["rewrite", "multi_query", "hyde"]
 
 
-@dataclass(frozen=True)
+@dataclass
 class TransformationResult:
     original_query: str
     strategy: TransformationType
     transformed_queries: list[str]
     used_fallback: bool
-    error: Optional[str]
     latency_ms: float
+    error: Optional[str]
     metadata: dict[str, Any] = field(default_factory=dict)
+
 
 
 @dataclass(frozen=True)

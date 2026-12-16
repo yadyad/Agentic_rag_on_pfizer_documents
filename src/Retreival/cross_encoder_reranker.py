@@ -3,7 +3,7 @@ from __future__ import annotations
 import logging
 from typing import Optional, Protocol, Sequence
 
-from hybrid_retriever import RetrievedChunk
+from src.Retreival.hybrid_retriever import RetrievedChunk
 
 logger = logging.getLogger(__name__)
 

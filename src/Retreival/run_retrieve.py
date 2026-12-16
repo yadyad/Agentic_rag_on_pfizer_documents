@@ -14,13 +14,13 @@ from qdrant_client import QdrantClient
 from sentence_transformers import SentenceTransformer
 
 from config.base_config import get_config
-from cross_encoder_reranker import CrossEncoderReranker
-from hybrid_retriever import (
+from src.Retreival.cross_encoder_reranker import CrossEncoderReranker
+from src.Retreival.hybrid_retriever import (
     HybridRetrieverConfig,
     QdrantHybridRetriever,
     SparseVectorData,
 )
-from retrieve import RetrievalPipeline, transform_query
+from src.Retreival.retrieve import RetrievalPipeline, transform_query
 
 
 class SentenceTransformerDense:
@@ -36,6 +36,7 @@ class SentenceTransformerDense:
             max_sequence_length,
             self._model.max_seq_length,
         )
+        print("Model loaded from:", self._model._model_card_vars)
 
     def embed_queries(self, texts: Sequence[str]) -> list[list[float]]:
         vectors = self._model.encode(
@@ -70,6 +71,7 @@ class FastEmbedReranker:
 
 
 def main() -> None:
+    print("########################running run retrieve ##########################")
     load_dotenv()
     cfg = get_config()
     ROOT = cfg.root_dir
@@ -161,6 +163,3 @@ def main() -> None:
 
         # 4. Log per-query breakdown as an inspectable table/JSON artifact
         mlflow.log_dict({"results": records}, artifact_file="per_query_results.json")
-
-if __name__ == '__main__':
-    main()
