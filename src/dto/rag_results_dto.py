@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from typing import List, Any, Sequence, Dict
 
-from src.Retreival.hybrid_retriever import RetrievedChunk
+from src.retrieval.hybrid_retriever import RetrievedChunk
 
 
 class RagResultsTextDTO:

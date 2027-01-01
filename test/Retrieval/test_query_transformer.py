@@ -1,7 +1,7 @@
 import asyncio
 import pytest
 
-from src.Retreival.query_transformation import QueryTransformer, TransformationType
+from src.retrieval.query_transformation import QueryTransformer, TransformationType
 
 
 # ---------------------------------------------------------------------------

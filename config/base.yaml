@@ -47,7 +47,7 @@ retrieval:
     top_k: 5
 
 generation:
-  model: "gpt-4o"
-  temperature: 0.0          # keep low for grounded RAG
+  model: "openai/gpt-oss-120b"
+  temperature: 0.1          # keep low for grounded RAG
   max_tokens: 1024
   prompt_file: "prompts/v2_strict_citations.txt"

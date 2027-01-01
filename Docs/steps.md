@@ -132,3 +132,7 @@ Use MLFlow for experiments
 The mlflow server can be started using the following url  
 mlflow server --backend-store-uri sqlite:///C:/Users/yadhu/PycharmProjects/Agentic_rag_on_pfizer_documents/mlflow.db --host 127.0.0.1 --port 5000  
 
+
+## FastAPI Endpoint ##
+For creating the backend application available to the frontend, Rest APIs are created and exposed using FastAPI  
+The Fast API app is in src/router/query_results

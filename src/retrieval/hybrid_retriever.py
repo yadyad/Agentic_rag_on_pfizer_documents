@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import time
 from dataclasses import dataclass, field
 from typing import Any, Literal, Optional, Protocol, Sequence
 
@@ -101,6 +102,7 @@ class QdrantHybridRetriever:
         transformation: TransformationResult,
         query_filter: Optional[models.Filter] = None,
     ) -> tuple[list[RetrievedChunk], dict[str, Any]]:
+        start_time = time.perf_counter()
         if self._config.require_filter and query_filter is None:
             raise ValueError(
                 "query_filter is required when require_filter=True (RBAC/tenant guard)."
@@ -185,4 +187,6 @@ class QdrantHybridRetriever:
             "raw_candidates_returned": len(response.points),
             "dropped_empty_payloads": dropped_empty,
         }
+        end_time = time.perf_counter()
+        print(f"Time Retrieval {end_time - start_time} seconds.")
         return chunks, meta

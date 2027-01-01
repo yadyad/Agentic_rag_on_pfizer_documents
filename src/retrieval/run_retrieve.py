@@ -14,13 +14,13 @@ from qdrant_client import QdrantClient
 from sentence_transformers import SentenceTransformer
 
 from config.base_config import get_config
-from src.Retreival.cross_encoder_reranker import CrossEncoderReranker
-from src.Retreival.hybrid_retriever import (
+from src.retrieval.cross_encoder_reranker import CrossEncoderReranker
+from src.retrieval.hybrid_retriever import (
     HybridRetrieverConfig,
     QdrantHybridRetriever,
     SparseVectorData,
 )
-from src.Retreival.retrieve import RetrievalPipeline, transform_query
+from src.retrieval.retrieve import RetrievalPipeline, transform_query
 
 
 class SentenceTransformerDense:
@@ -70,7 +70,7 @@ class FastEmbedReranker:
         return [float(s) for s in self._model.rerank(query, list(documents))]
 
 
-def main() -> None:
+def trial() -> None:
     print("########################running run retrieve ##########################")
     load_dotenv()
     cfg = get_config()

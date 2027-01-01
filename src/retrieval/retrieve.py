@@ -10,13 +10,13 @@ from groq.types.chat import ChatCompletionMessageParam, ChatCompletionSystemMess
 from qdrant_client import models
 
 from config.base_config import get_config
-from src.Retreival.cross_encoder_reranker import CrossEncoderReranker
-from src.Retreival.hybrid_retriever import (
+from src.retrieval.cross_encoder_reranker import CrossEncoderReranker
+from src.retrieval.hybrid_retriever import (
     QdrantHybridRetriever,
     RetrievedChunk,
     TransformationResult,
 )
-from src.Retreival.query_transformation import QueryTransformer, TransformationType, TransformationResult
+from src.retrieval.query_transformation import QueryTransformer, TransformationType, TransformationResult
 import os
 from groq import AsyncGroq
 
@@ -85,8 +85,9 @@ class RetrievalPipeline:
         transformation: TransformationResult,
         query_filter: Optional[models.Filter] = None,
     ):
-        print("#################running retrieve#####################")
+
         t0 = time.perf_counter()
+
         candidates, stage1_meta = self._retriever.retrieve(
             transformation=transformation,
             query_filter=query_filter,

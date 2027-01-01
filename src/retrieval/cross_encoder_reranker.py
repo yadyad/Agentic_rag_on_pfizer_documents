@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 import logging
+import time
 from typing import Optional, Protocol, Sequence
 
-from src.Retreival.hybrid_retriever import RetrievedChunk
+from src.retrieval.hybrid_retriever import RetrievedChunk
 
 logger = logging.getLogger(__name__)
 
@@ -36,12 +37,16 @@ class CrossEncoderReranker:
         original_query: str,
         candidates: Sequence[RetrievedChunk],
     ) -> tuple[list[RetrievedChunk], bool, Optional[str]]:
+        start_time = time.perf_counter()
         if not candidates:
             return [], False, None
 
         try:
             documents = [c.text for c in candidates]
+            score_start = time.perf_counter()
             scores = self._model.score(original_query, documents)
+            score_end = time.perf_counter()
+            print("Time Crossencoder Scoring", score_end - score_start)
 
             if len(scores) != len(candidates):
                 raise RuntimeError(
@@ -60,6 +65,8 @@ class CrossEncoderReranker:
                 if self._min_score is None or float(score) >= self._min_score
             ]
             reranked.sort(key=lambda c: c.score, reverse=True)
+            end_time = time.perf_counter()
+            print("Time Reranked: ", end_time - start_time)
             return reranked[: self._top_k], False, None
 
         except Exception as exc:

@@ -1,0 +1,47 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+
+# Git
+.git/
+.gitignore
+
+# ML models and caches
+.cache/
+.cache/huggingface/
+models/
+*.safetensors
+*.bin
+
+# MLflow
+mlruns/
+mlflow.db
+
+# Local vector database
+qdrant_storage/
+
+# Logs
+*.log
+
+# Tests and documentation (optional)
+# tests/
+
+Data
